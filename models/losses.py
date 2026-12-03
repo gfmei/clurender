@@ -262,7 +262,7 @@ def image_samples(images, position_weight=0.5):
 
 
 class ImageWassersteinLoss(nn.Module):
-    """Entropy-regularized approximation of the paper's full image OT loss.
+    """Entropy-regularized OT between images as (RGB, position) samples.
 
     GeomLoss's online backend avoids materializing a (H*W)^2 cost matrix.
     No pixels are subsampled. This is regularized OT, not sliced Wasserstein.
@@ -348,7 +348,7 @@ class SlicedWassersteinDistance(nn.Module):
     """Sliced squared W2 between images as (RGB, position) samples.
 
     Random unit directions project the 5-D samples; memory is linear in the
-    number of pixels. Kept channels-last for the original public helper.
+    number of pixels. Images are B x H x W x 3.
     """
 
     def __init__(self, num_projections=128, position_weight=0.5, chunk_size=128, key_dtype=torch.float16):

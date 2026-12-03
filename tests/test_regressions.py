@@ -1,4 +1,4 @@
-"""Regression cases found while reviewing the pretraining implementation."""
+"""Regression tests of the pretraining implementation."""
 
 import copy
 import json
@@ -214,7 +214,6 @@ def test_checkpointed_rendering_preserves_loss_gradients_and_saves_memory():
 
 
 def test_default_sinkhorn_budget_converges_once_clusters_separate():
-    # On a trained checkpoint, the former fixed 20 iterations left most labels unconverged.
     defaults = resolve_args(parser().parse_args(["--root", "."]))
     points = torch.rand(1, 1024, 3) * torch.tensor([1., 1.6, .8]) - torch.tensor([.5, .8, .4])
     points = points / points.norm(dim=-1).max()

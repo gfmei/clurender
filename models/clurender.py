@@ -229,7 +229,7 @@ class CluRender(nn.Module):
     ``points``: B x 3 x N, ``images``: B x V x 3 x H x W,
     ``tsfms``: B x V x 4 x 4 world-to-camera OpenCV transforms,
     ``K``: B x V x 3 x 3 (or shared B x 3 x 3) pixel intrinsics.
-    Lists of B-sized views are also accepted for the original interface.
+    Lists of B-sized views are also accepted.
     With ``render_target="dino"`` the decoder predicts ``feature_dim`` features
     per point, rendered on the ``feature_cfg`` grid against DINOv2 feature
     maps (``feature_maps``, ``feature_coverage``, ``feature_K``) instead of

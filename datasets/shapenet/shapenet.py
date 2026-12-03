@@ -21,7 +21,7 @@ import datasets.datautil as common
 from datasets.multiview import MultiViewPointCloudDataset
 
 def trans(points):
-    """Legacy point-only augmentation; not used by paired pretraining."""
+    """Point-only augmentation; not used by paired pretraining."""
     for transform in (
         common.PointcloudSphereCrop(0.85), common.PointcloudToTensor(),
         common.PointcloudRandomInputDropout(p=1), common.PointcloudScale(lo=0.5, hi=2, p=1),

@@ -189,7 +189,6 @@ class PointRenderer(nn.Module):
                 distances_out.append(torch.nn.functional.pad(dist.masked_fill(idx < 0, -1), padding, value=-1))
                 zbuf_out.append(torch.nn.functional.pad(zbuf.masked_fill(idx < 0, -1), padding, value=-1))
                 weights_out.append(torch.nn.functional.pad(weights, padding))
-        # These diagnostics preserve the original renderer's dictionary interface.
         mask = torch.cat(masks, 1).reshape(batch, height, width).to(points.dtype)
         result = {
             "feats": torch.cat(outputs, 1).transpose(1, 2).reshape(batch, -1, height, width),

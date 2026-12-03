@@ -141,7 +141,7 @@ class ShapeNetPartText(Dataset):
         points /= radius
         # Stable across processes, worker counts, split combinations and root locations.
         object_seed = int.from_bytes(hashlib.sha256(self.ids[index].encode()).digest()[:8], "little")
-        # The first repeat keeps the full-data sample, so label_fraction=1 is unchanged.
+        # The first repeat keeps the full-data sample, so label_fraction=1 draws the full-data samples.
         rng = np.random.default_rng(np.random.SeedSequence([self.seed, object_seed] + ([repeat] if repeat else [])))
         choice = rng.choice(len(points), self.num_points, replace=len(points) < self.num_points)
         return {"points": points[choice].T.copy(), "parts": parts[choice], "category": category}

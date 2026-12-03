@@ -100,7 +100,7 @@ class UNetTransformer(nn.Module):
     """Three down/up stages with cardinalities N, N/4, N/16 by default.
 
     Input: XYZ (B, N, 3), features (B, N, C). Output: logits (B, 3, N).
-    ``num_heads`` remains accepted for compatibility; local vector attention
+    ``num_heads`` is unused; local vector attention
     assigns a separate neighbor distribution to each feature channel.
     """
 

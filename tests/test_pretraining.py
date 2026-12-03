@@ -320,8 +320,7 @@ def test_mesh_preparation_colors_each_material_and_rejects_uncolored_meshes(tmp_
     quad = "v -1 -1 0\nv 1 -1 0\nv 1 1 0\nv -1 1 0\nvt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\n"
     colored = root / "03001627" / "two_materials" / "models"
     colored.mkdir(parents=True)
-    # One face uses a texture image and the other only a diffuse color. Loading
-    # through TexturesUV painted both faces with the first (and only) image.
+    # One face uses a texture image and the other only a diffuse color.
     (colored / "model_normalized.obj").write_text(
         "mtllib color.mtl\n" + quad + "usemtl image\nf 1/1 2/2 3/3\nusemtl flat\nf 1/1 3/3 4/4\n")
     (colored / "color.mtl").write_text("newmtl image\nKd 1 1 1\nmap_Kd red.png\nnewmtl flat\nKd 0 1 0\n")

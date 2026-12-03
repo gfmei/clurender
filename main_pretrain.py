@@ -154,10 +154,9 @@ def resolve_args(args, checkpoint=None):
         # solver budgets (Sinkhorn iterations, sliced projections) may change.
         saved = vars(parser().parse_args([]))
         saved.update(checkpoint["args"])
-        # Old checkpoints predate marginal rounding. Preserve their objective
-        # setting; newly trained runs use feasible assignments by default.
+        # Checkpoints that do not record these settings resume without marginal
+        # rounding and with a fixed Sinkhorn budget.
         saved["round_assignments"] = checkpoint["args"].get("round_assignments", False)
-        # Likewise, older runs used a fixed Sinkhorn budget without early stopping.
         saved["sinkhorn_tolerance"] = checkpoint["args"].get("sinkhorn_tolerance", 0.0)
         for name in ("device", "workers", "threads", "data_parallel", "save_every", "log_every",
                      "checkpoint_rendering", "steps_per_epoch", "epochs", "output", "root", "split",

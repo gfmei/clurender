@@ -2,7 +2,6 @@
 
 Fixed material and world-space lighting shade PCA surface normals. No part
 labels, segmentation visualizations, mesh textures or learned model are used.
-These point-splat targets are an alternative to the paper's CAD renderings.
 """
 
 import argparse

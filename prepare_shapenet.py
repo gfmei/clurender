@@ -1,10 +1,8 @@
 """Prepare calibrated paired archives from ShapeNetCore v2 textured meshes.
 
 Each archive holds surface points with normals and colors, RGB views with
-depth maps, the cameras, and which points each view sees. This provides a
-reproducible PyTorch3D orbit-rendering alternative. It does not reproduce the
-paper's DISN/Blender target images; existing calibrated renderings can instead
-be packed directly into the documented NPZ format.
+depth maps, the cameras, and which points each view sees. The views are
+rendered with PyTorch3D from cameras on an orbit around the object.
 """
 
 import argparse

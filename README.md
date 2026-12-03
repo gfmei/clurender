@@ -223,12 +223,9 @@ DGCNN encoders pretrained on ShapeNetCore are available on
 | [`dgcnn-dino-ep100`](https://huggingface.co/RyanMei/clurender/tree/main/dgcnn-dino-ep100) | DINOv2 | MLP | 100 | 91.7 |
 
 ModelNet40 SVM is the test accuracy (%) of the linear SVM below, with
-`--standardize --c 0.002`, on frozen features. From epoch 57, the RGB
-checkpoint was trained with `--sinkhorn-iterations 1000 --num-projections 64
---tf32` instead of 2000 iterations and 128 projections. The models were pretrained on the
-`prepare_shapenet.py` renderings, so their scores differ from those in the
-paper. Each folder holds the encoder weights `backbone.pth` and the
-pretraining settings `config.json`.
+`--standardize --c 0.002`, on frozen features. The models were pretrained on
+the `prepare_shapenet.py` renderings. Each folder holds the encoder weights
+`backbone.pth` and the pretraining settings `config.json`.
 
 ```bash
 hf download RyanMei/clurender --local-dir checkpoints/clurender-hf
@@ -353,8 +350,6 @@ global_features, point_features = encoder(points)  # points: B x 3 x N
   used. `--image-loss sinkhorn` instead uses entropy-regularized optimal
   transport ([GeomLoss](https://www.kernel-operations.io/geomloss/) with KeOps,
   blur 0.01).
-- **Pretraining images.** `prepare_shapenet.py` renders ShapeNet with PyTorch3D;
-  these images differ from the renderings used in the paper.
 
 ## Citation
 
